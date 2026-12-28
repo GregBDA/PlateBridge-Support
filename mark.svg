@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="background" x2=".7" y2="1">
+      <stop stop-color="#34546a"/>
+      <stop offset="1" stop-color="#0b152a"/>
+    </linearGradient>
+    <path id="plate" d="M11 0q-3-1.6 0-3.2l18-9.3q3-1.6 6 0l18 9.3q3 1.6 0 3.2L35 9.3q-3 1.6-6 0z"/>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#background)"/>
+  <use href="#plate" y="46" fill="#f04539"/>
+  <use href="#plate" y="43" fill="#ff9672"/>
+  <use href="#plate" y="36" fill="#f99d29"/>
+  <use href="#plate" y="33" fill="#ffe193"/>
+  <use href="#plate" y="26" fill="#11aebd"/>
+  <use href="#plate" y="23" fill="#6dffe0"/>
+</svg>

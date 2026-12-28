@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlateBridge Support — Convert a 3MF for OrcaSlicer</title>
+  <meta name="description" content="Open an editable 3MF, choose your printer and save a copy for OrcaSlicer. Get help with plate layout, printer profiles and filament changes.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><img src="mark.svg" width="38" height="38" alt="">PlateBridge</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+  <main>
+    <p class="eyebrow">PlateBridge support</p>
+    <h1>Convert a 3MF for your printer</h1>
+    <p class="intro">Keep every plate in one new OrcaSlicer project. The original file stays unchanged.</p>
+    <ol>
+      <li><strong>Open one editable 3MF.</strong> Drop it into PlateBridge or press <kbd>⌘O</kbd>. To try a two-plate project, choose <strong>File → Open Example</strong>.</li>
+      <li><strong>Choose your printer.</strong> Press <kbd>⌘F</kbd> to search by brand or model in the sidebar. Check the nozzle size and the number of filament slots.</li>
+      <li><strong>Check the plates.</strong> Switch plates using the tabs or menu. Drag to orbit, Shift-drag to pan, scroll to zoom and double-click to reset. The camera angle never changes the saved orientation.</li>
+      <li><strong>Choose Convert &amp; Save…</strong> or press <kbd>⇧⌘S</kbd>. Select a location for the new 3MF. If you have OrcaSlicer installed, you can open the copy there after saving.</li>
+    </ol>
+    <p>Before printing, check the destination profile, bed surface, filament assignments and sliced preview in OrcaSlicer. PlateBridge converts the project locally. It does not slice or print it.</p>
+    <section>
+      <h2>Common questions</h2>
+      <details>
+        <summary>Why can’t I convert this file?</summary>
+        <p>Choose a single editable 3MF and select an available printer in the sidebar. If your file contains only sliced toolpaths, export the original project from the source slicer and open that copy.</p>
+      </details>
+      <details>
+        <summary>Why are some settings different?</summary>
+        <p>A geometry-only 3MF has no print settings to transfer. Where available, PlateBridge carries over compatible settings such as layer height, infill and supports. Printer-specific settings may need adjustment. Check the new project in OrcaSlicer.</p>
+      </details>
+      <details>
+        <summary>What if the parts don’t fit?</summary>
+        <p>PlateBridge centres each plate as a group without shrinking or rotating the parts. Choose a larger printer or rearrange the parts in the slicer. Allow space for brims and purge towers.</p>
+      </details>
+      <details>
+        <summary>What happens to extra colours?</summary>
+        <p>If the destination has fewer filament slots, check the assignments on every plate. On a single-spool printer, parts can share one filament and changes by layer may need manual swaps.</p>
+      </details>
+      <details>
+        <summary>Do I need OrcaSlicer to use PlateBridge?</summary>
+        <p>You can preview and convert offline on a Mac with Apple silicon running macOS 14 or later. To continue in OrcaSlicer, open the saved 3MF there as a project. Use <strong>Show in Finder</strong> to locate the copy.</p>
+      </details>
+    </section>
+    <section id="contact" class="contact">
+      <h2>Contact support</h2>
+      <p><a href="https://github.com/GregBDA/PlateBridge-Support/issues">Ask a question or report a problem on GitHub</a>. You’ll need a GitHub account to post. Include your PlateBridge version, macOS version, printer model and any error message.</p>
+      <p><strong>Posts are public.</strong> Remove names, file paths and other personal details. Please don’t attach private designs.</p>
+    </section>
+  </main>
+  <footer><a href="privacy.html">PlateBridge privacy policy</a></footer>
+</body>
+</html>
