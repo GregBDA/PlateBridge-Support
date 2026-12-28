@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PlateBridge Support — Convert a 3MF for OrcaSlicer</title>
-  <meta name="description" content="Open an editable 3MF, choose your printer and save a copy for OrcaSlicer. Get help with plate layout, printer profiles and filament changes.">
+  <title>PlateBridge Support — Convert a 3MF for your slicer</title>
+  <meta name="description" content="Preview a 3MF in 3D, save copies for your slicers and check the results. Find help with plate limits, cutouts, colour changes and missing pauses.">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,42 +17,103 @@
     </nav>
   </header>
   <main>
-    <p class="eyebrow">PlateBridge support</p>
-    <h1>Convert a 3MF for your printer</h1>
-    <p class="intro">Keep every plate in one new OrcaSlicer project. The original file stays unchanged.</p>
+    <p class="eyebrow">PlateBridge 1.8.1 support</p>
+    <h1>Convert a 3MF for your slicer</h1>
+    <p class="intro">Open one project, check every plate and save copies for one or more slicers. Your original stays unchanged.</p>
     <ol>
-      <li><strong>Open one editable 3MF.</strong> Drop it into PlateBridge or press <kbd>⌘O</kbd>. To try a two-plate project, choose <strong>File → Open Example</strong>.</li>
-      <li><strong>Choose your printer.</strong> Press <kbd>⌘F</kbd> to search by brand or model in the sidebar. The built-in profiles use 0.4 mm nozzles. Check that the nozzle size and filament slots match your setup.</li>
-      <li><strong>Check the plates.</strong> Switch plates using the tabs or menu. Drag to orbit, Shift-drag to pan, scroll to zoom and double-click to reset. The camera angle never changes the saved orientation.</li>
-      <li><strong>Choose Convert &amp; Save…</strong> or press <kbd>⇧⌘S</kbd>. Select a location for the new 3MF. If you have OrcaSlicer installed, you can open the copy there after saving.</li>
+      <li><strong>Open an editable 3MF.</strong> Drop it into PlateBridge or press <kbd>⌘O</kbd>. To try a two-plate project, choose <strong>File → Open Example</strong>.</li>
+      <li><strong>Choose a format.</strong> Use <strong>Destination</strong> below the preview. The file count reflects the number of plates and your chosen format.</li>
+      <li><strong>Check your project.</strong> Switch plates using their tabs or menu. Open an issue to jump to the affected plate. <strong>Project Details</strong> shows the original printer, nozzle, materials and settings where available.</li>
+      <li><strong>Choose Convert &amp; Save…</strong> or press <kbd>⇧⌘S</kbd>. Review any warnings. For one copy, edit <strong>Save As</strong>, choose a folder and click <strong>Save</strong>. For several files, check the proposed names, select a folder and click <strong>Save here</strong>.</li>
     </ol>
-    <p>Before printing, check the destination profile, bed surface, filament assignments and sliced preview in OrcaSlicer. PlateBridge converts the project locally. It does not slice or print it.</p>
+    <p>Open the saved copy as a project in your slicer. Select the printer and check the nozzle, bed, material and tool assignments there. Review the sliced preview before printing.</p>
+    <section>
+      <h2>Why does the preview say “Solids only”?</h2>
+      <p>Some designs use a separate shape called a negative volume to cut an opening. The preview shows the solid parts. The cutout count and <strong>Project Details</strong> identify hidden openings.</p>
+      <p>UltiMaker Cura and Standard 3MF omit negative volumes. An opening could become a solid wall. PlateBridge shows the affected plates and objects before saving.</p>
+      <p>Choose <strong>Back</strong> to change the destination. In a mixed batch, you can keep just the formats that preserve cutouts. In 1.8.1 the warning stays beside the buttons and the save action names the loss. If you save an affected format, recreate the openings in your slicer before printing.</p>
+    </section>
+    <section>
+      <h2>Save for several slicers at once</h2>
+      <p>Choose <strong>Multiple Formats…</strong> or <strong>File → Save for Multiple Formats…</strong>. Tick at least two available formats. Check the total, click <strong>Continue…</strong> and review any warnings. Cancelling the folder picker returns you to your selected formats.</p>
+      <p>For example, saving Tidal for OrcaSlicer and Standard 3MF creates three files. The OrcaSlicer project contains both plates. Each Standard 3MF contains one plate.</p>
+    </section>
+    <section>
+      <h2>Where do the plates go?</h2>
+      <p>Every export includes all plates in their original order. PlateBridge numbers the files when a format needs separate copies.</p>
+      <details>
+        <summary>One project with all plates</summary>
+        <p>OrcaSlicer, Bambu Studio, Anycubic Slicer Next, Creality Print, Elegoo Slicer, Flash Studio Desktop, QIDI Studio and Snapmaker Orca each get one project.</p>
+      </details>
+      <details>
+        <summary>PrusaSlicer</summary>
+        <p>Each file holds up to nine plates. A ten-plate project gives you one file for plates 1–9 and another for plate 10.</p>
+      </details>
+      <details>
+        <summary>UltiMaker Cura</summary>
+        <p>Each plate gets its own Custom FFF workspace. Check the machine settings, materials and temperatures. Cura represents colours as extruder positions. Match them to your actual tools and check painted regions. Projects requiring more than eight positions may need a different format.</p>
+      </details>
+      <details>
+        <summary>SuperSlicer</summary>
+        <p>Each plate gets a separate project in a compatible Prusa format. Check the support style in SuperSlicer if the source used tree or organic supports.</p>
+      </details>
+      <details>
+        <summary>Standard 3MF</summary>
+        <p>Each file keeps printable geometry and base colours for a single plate. Print settings, negative volumes, modifiers, layer changes and non-printable objects are omitted. Fine paint inside a triangle can revert to the part colour.</p>
+      </details>
+    </section>
+    <section>
+      <h2>Read the conversion report</h2>
+      <p>Choose <strong>View Report</strong> beside the last save. The report groups changes by plate, height, colour and material. If a pause command is missing, check the listed heights in the named slicer. Recreate omitted changes before printing. The project’s own warnings remain available after you close the report.</p>
+      <p><strong>File structure checked</strong> means PlateBridge reopened and checked the saved data locally. Your slicer and printer determine how the project prints.</p>
+      <p>Use the menu beside a filename to reveal that copy in Finder or open it in a matching installed slicer. <strong>Copy Report</strong> puts the report on your clipboard. Remove project names and private details before sharing it.</p>
+    </section>
+    <section>
+      <h2>Navigate the workspace</h2>
+      <details>
+        <summary>How do I move the camera or switch plates?</summary>
+        <p>Drag to orbit, Shift-drag to pan, scroll or pinch to zoom and double-click to reset. Use the <strong>View</strong> menu or secondary-click the preview for camera and plate commands. Press <kbd>⌘0</kbd> to fit the model, <kbd>⌘1</kbd> for the top view or <kbd>⌘2</kbd> for the entire bed when a bed reference is available. None of these changes the saved orientation.</p>
+      </details>
+      <details>
+        <summary>Where can I see source information?</summary>
+        <p>Press <kbd>⌥⌘I</kbd> to show or hide <strong>Project Details</strong>. Expand <strong>Unused</strong> to see extra filaments. These values describe the original file. Make changes in your slicer.</p>
+      </details>
+      <details>
+        <summary>Can I open two projects?</summary>
+        <p>Each window holds one project. Choose <strong>File → New Window</strong> to compare files. Drop several 3MF files together to choose one. <strong>File → Open Recent</strong> uses the system list and excludes the example. Choose <strong>Clear Menu</strong> to clear that list.</p>
+      </details>
+    </section>
     <section>
       <h2>Common questions</h2>
       <details>
         <summary>Why can’t I convert this file?</summary>
-        <p>Choose a single editable 3MF and select an available printer in the sidebar. If your file contains only sliced toolpaths, export the original project from the source slicer and open that copy.</p>
+        <p>Open an editable filament 3MF. If you only have sliced toolpaths, ask for the original project. A format can be unavailable if a plate has no printable solid or requires unsupported assignments. Check the reason and choose an available destination. If a replacement is unreadable, your current project stays open.</p>
+      </details>
+      <details>
+        <summary>Can I cancel or save again?</summary>
+        <p>Use <strong>Cancel</strong> during preparation. Cancellation ends when final saving starts. In 1.8.1 the window offers the last folder you saved to while it remains available. Click <strong>Choose…</strong> to use a different folder. If a name is taken, choose <strong>Use Numbered Copy</strong> or enter a new name. For multiple outputs, PlateBridge numbers new copies automatically.</p>
       </details>
       <details>
         <summary>Why are some settings different?</summary>
-        <p>A geometry-only 3MF has no print settings to transfer. Where available, PlateBridge carries over compatible settings such as layer height, infill and supports. Printer-specific settings may need adjustment. Check the new project in OrcaSlicer.</p>
+        <p>A model-only 3MF may have no print settings. PlateBridge transfers compatible settings such as layer height, walls, infill and supports. If the source omits a nozzle diameter, PlateBridge leaves it unspecified. Your slicer may choose its own default. It omits printer scripts and sliced commands. Review any changed settings and choose the actual hardware in the slicer.</p>
       </details>
       <details>
         <summary>What if the parts don’t fit?</summary>
-        <p>PlateBridge centres each plate as a group without shrinking or rotating the parts. Choose a larger printer or rearrange the parts in the slicer. Allow space for brims and purge towers.</p>
+        <p>PlateBridge preserves the position, orientation and scale of each part. The bed view uses the source file’s dimensions. With no bed reference, the preview shows the model dimensions only. Check the actual bed and allow space for brims, purge towers and tool clearance. Adjust placement in your slicer.</p>
       </details>
       <details>
-        <summary>What happens to extra colours?</summary>
-        <p>If the destination has fewer filament slots, check the assignments on every plate. On a single-spool printer, parts can share one filament and changes by layer may need manual swaps.</p>
+        <summary>Why didn’t the slicer open?</summary>
+        <p>Install the slicer separately. In 1.8.1 automatic opening starts off in each window. Tick <strong>Open after saving</strong> to open a single checked copy when no review is needed. The checkbox names your slicer when there’s room. If you see <strong>Review before opening</strong>, check the report and open the file manually. Multiple formats, split projects and Standard 3MF stay closed.</p>
       </details>
       <details>
-        <summary>Do I need OrcaSlicer to use PlateBridge?</summary>
-        <p>You can preview and convert offline on a Mac with Apple silicon running macOS 14 or later. To continue in OrcaSlicer, open the saved 3MF there as a project. Use <strong>Show in Finder</strong> to locate the copy.</p>
+        <summary>What does PlateBridge require?</summary>
+        <p>The Mac App Store edition requires Apple silicon and macOS 14 or later. Conversion works offline without installing a slicer. The separate personal edition also needs Apple’s Command Line Tools or Xcode.</p>
       </details>
     </section>
     <section id="contact" class="contact">
       <h2>Contact support</h2>
-      <p><a href="https://github.com/GregBDA/PlateBridge-Support/issues">Ask a question or report a problem on GitHub</a>. You’ll need a GitHub account to post. Include your PlateBridge version, macOS version, printer model and any error message.</p>
+      <p>Email <a href="mailto:g.stienlet@gmail.com">g.stienlet@gmail.com</a> for help or privacy questions. You can write directly without a GitHub account.</p>
+      <p><a href="https://github.com/GregBDA/PlateBridge-Support/issues">Ask a question or report a problem on GitHub</a>. You’ll need a GitHub account to post. Include your PlateBridge and macOS versions, source and destination slicers, printer model and any error message.</p>
       <p><strong>Posts are public.</strong> Remove names, file paths and other personal details. Please don’t attach private designs.</p>
     </section>
   </main>
